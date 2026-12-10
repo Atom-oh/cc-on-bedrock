@@ -35,7 +35,7 @@ jobs:
   claude-review:
     name: Claude review (Bedrock)
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: cc-bedrock-x86
+    runs-on: cc-on-bedrock-bedrock-review
     timeout-minutes: 30
     concurrency:
       group: ai-review-${{ github.event.pull_request.number || inputs.pr_number }}
@@ -272,7 +272,7 @@ jobs:
     name: AI Code Review
     needs: claude-review
     if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: cc-bedrock-x86
+    runs-on: cc-on-bedrock-bedrock-review
     timeout-minutes: 5
     permissions:
       pull-requests: write
